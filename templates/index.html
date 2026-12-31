@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>ResumeAnalysis</title>
+</head>
+<body>
+    <nav>
+    <div class="panel">
+        <div class="logo">Resume<span>Analysis</span></div>
+        <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it Works</a></li>
+        </ul>    
+    </div>
+    </nav>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <div class="home-content-1">
+                <div class="badge">🚀 AI-POWERED RESUME ANALYSIS</div>
+            
+            <h1>Get Your Resume
+                <br>
+                That Gets 
+                <span>Noticed in Seconds</span>
+            </h1>
+            <p>Upload your resume and get AI-powered insights,
+                ATS scoring, skill gap analysis and personalized
+                recommendations to improve your career opportunities.
+            </p><br>
+            <div class="hero-btns">
+            <form id="uploadForm"
+      action="/upload"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <label class="upload-btn">
+        <img src="{{ url_for('static', filename='upload.png') }}" alt="">
+        Upload Resume
+        <input
+            type="file"
+            id="resumeFile"
+            name="resume"
+            accept=".pdf, .doc, .docx, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            hidden>
+        </label>   
+        </form>
+    </div>
+            <div class="hero-info">
+                
+            <span>✅ No Money required</span>  <span>✅ Fast & Secure</span>   <span>✅ Supports PDF, Doc, DOCX</span>
+            </div>
+            </div>
+            <div class="home-content-2">
+                <div class="resume">
+                <img src="{{ url_for('static', filename='Resume_Card.png') }}" alt="resume">
+                </div>
+                <div class="demo">
+                <img src="{{ url_for('static', filename='Resume_Analysis_Card.png') }}" alt="demo img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Why Choose <span>ResumeAnalysis?</span></h2>
+        <div class="info">
+            Smart tools. Real insights. A Stronger You
+        </div><br>
+        <div class="feature-container">
+
+            <div class="feature-card1">
+                <div class="icon">
+                <img src="{{ url_for('static', filename='target.png') }}" alt="">
+                </div>
+                <h3>ATS Analysis</h3>
+                <p>Check your resume's ATS compatibility and 
+                    get detailed reports.
+                </p>
+            </div>
+
+            <div class="feature-card2">
+                <div class="icon">
+                <img src="{{ url_for('static', filename='robot.png') }}" alt="">
+                </div>
+                <h3>AI Suggestions</h3>
+                <p>Receive personalized recommendations to improve your content.</p>
+            </div>
+
+            <div class="feature-card3">
+                <div class="icon">
+                <img src="{{ url_for('static', filename='growth.png') }}" alt="">
+                </div>
+                <h3>Skill Gap Detection</h3>
+                <p>Identify missing skills and get suggestions based on job market trends instantly.</p>
+            </div>
+
+            <div class="feature-card4">
+                <div class="icon">
+                <img src="{{ url_for('static', filename='doc.png') }}" alt="">
+                </div>
+                <h3>PDF Reports</h3>
+                <p>Download detailed analysis reports and track your improvements.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <h2>How It Works</h2>
+        <div class="info">
+            Get your resume analyzed in just a few simple steps.
+        </div>
+        <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="{{ url_for('static', filename='fileupload.png') }}" alt="">
+                </div>
+            <h3>Upload Resume</h3>
+            <p>Upload your resume in PDF, DOC, or DOCX format.</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="{{ url_for('static', filename='inspection.png') }}" alt="">
+                </div>
+            <h3>AI Analyzes</h3>
+            <p>Our AI analyzes your skills, content, keywors, and resume structure.</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card">
+            <div class="step-icon">
+            <img src="{{ url_for('static', filename='results.png') }}" alt="">                
+        </div>
+            <h3>Get Your Results</h3>
+            <p>Receive ATS score, skill analysis, and improvement suggestions.</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step-card">
+             <div class="step-icon">
+                <img src="{{ url_for('static', filename='rocket.png') }}" alt="">
+                </div>
+                <h3>Improve & Apply</h3>
+            <p>Update your resume and apply with confidence.</p>
+        </div>
+
+    </div>
+    </section>
+
+<div class="processing-overlay" id="processingOverlay" hidden>
+    <div class="loader"></div>
+    <h1>Analyzing your resume</h1>
+    <p>This usually takes a few seconds.</p>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

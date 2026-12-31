@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ResumeAnalysis - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>ATS Score: {{ r.ats_score }}/100</h1>
+    <h2>{{ r.headline }}</h2>
+    <p>{{ r.summary }}</p>
+
+    <h3>Strengths</h3>
+    <ul>{% for s in r.strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+
+    <h3>Weaknesses</h3>
+    <ul>{% for w in r.weaknesses %}<li>{{ w }}</li>{% endfor %}</ul>
+
+    <h3>Suggestions</h3>
+    <ul>{% for t in r.suggestions %}<li>{{ t }}</li>{% endfor %}</ul>
+</body>
+</html>

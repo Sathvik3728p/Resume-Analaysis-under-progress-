@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft - Analyzing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #eef7ff, #f8fbff, #ffffff);
+    padding: 24px;
+}
+
+.processing-container {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);
+    text-align: center;
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #0f172a;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.progress-fill.failed {
+    background: #ef4444;
+}
+
+.steps {
+    text-align: left;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+}
+
+.step-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #94a3b8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+.step-content h3 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.step-content p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.step.active .step-icon {
+    background: #2563eb;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+.step.completed .step-icon {
+    background: #22c55e;
+    color: white;
+}
+
+.step.completed .step-content h3 {
+    color: #16a34a;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.footer-text {
+    margin-top: 30px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.footer-text.error {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.retry-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.retry-link[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .processing-container {
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="processing-container">
+
+    <div class="logo">ResumeCraft</div>
+
+    <h1>Analyzing Your Resume</h1>
+
+    <p class="subtitle">
+        Our AI is reviewing your resume step by step
+    </p>
+
+    <div class="progress-info">
+        <span id="progressText">Starting analysis...</span>
+        <span id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-bar"
+         role="progressbar"
+         aria-label="Analysis progress"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0"
+         id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="steps" id="steps">
+
+        <div class="step" data-step="0">
+            <div class="step-icon">1</div>
+            <div class="step-content">
+                <h3>Uploading Resume</h3>
+                <p>Preparing your uploaded document</p>
+            </div>
+        </div>
+
+        <div class="step" data-step="1">
+            <div class="step-icon">2</div>
+            <div class="step-content">
+                <h3>Extracting Information</h3>
+                <p>Reading resume content and details</p>
+            </div>
+        </div>
+
+        <div class="step" data-step="2">
+            <div class="step-icon">3</div>
+            <div class="step-content">
+                <h3>AI Resume Evaluation</h3>
+                <p>Reviewing skills, content and structure</p>
+            </div>
+        </div>
+
+        <div class="step" data-step="3">
+            <div class="step-icon">4</div>
+            <div class="step-content">
+                <h3>Generating Report</h3>
+                <p>Preparing your personalized results</p>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="footer-text" id="footerText" aria-live="polite">
+        Your resume is being processed
+    </p>
+
+    <a href="/" class="retry-link" id="retryLink" hidden>Upload another resume</a>
+
+</div>
+
+<script>
+
+const jobId = {{ job_id | tojson }};
+
+const steps = document.querySelectorAll(".step");
+const progressFill = document.getElementById("progressFill");
+const progressPercent = document.getElementById("progressPercent");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const footerText = document.getElementById("footerText");
+const retryLink = document.getElementById("retryLink");
+
+let currentStep = 0;
+let progressInterval;
+
+function updateProgress() {
+
+    steps.forEach((step, index) => {
+
+        step.classList.remove("active", "completed");
+
+        const icon = step.querySelector(".step-icon");
+
+        if (index < currentStep) {
+            step.classList.add("completed");
+            icon.textContent = "✓";
+        }
+        else if (index === currentStep && currentStep < steps.length) {
+            step.classList.add("active");
+            icon.textContent = index + 1;
+        }
+        else {
+            icon.textContent = index + 1;
+        }
+    });
+
+    const percentage = Math.round(
+        (currentStep / steps.length) * 100
+    );
+
+    progressFill.style.width = percentage + "%";
+    progressPercent.textContent = percentage + "%";
+    progressBar.setAttribute("aria-valuenow", percentage);
+
+    if (currentStep < steps.length) {
+        progressText.textContent = "Analyzing your resume...";
+    }
+    else {
+        progressText.textContent = "Analysis Complete!";
+    }
+}
+
+async function checkProgress() {
+
+    try {
+
+        const response = await fetch(`/progress/${jobId}`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch progress");
+        }
+
+        const data = await response.json();
+
+        currentStep = data.step;
+        updateProgress();
+
+            if (data.status === "completed") {
+
+            clearInterval(progressInterval);
+            footerText.textContent = "Analysis completed successfully!";
+
+            // Let the user see all ticks and 100% before moving on.
+            setTimeout(() => {
+                window.location.href = `/results/${jobId}`;
+            }, 1500);
+        }
+
+        else if (data.status === "failed") {
+
+            clearInterval(progressInterval);
+
+            footerText.textContent =
+                data.message || "Analysis failed. Please try again.";
+            footerText.classList.add("error");
+            progressText.textContent = "Analysis failed";
+            progressFill.classList.add("failed");
+            retryLink.hidden = false;
+        }
+
+    }
+    catch (error) {
+
+        console.error("Progress error:", error);
+
+        clearInterval(progressInterval);
+
+        footerText.textContent =
+            "Unable to check analysis progress. Please try again.";
+        footerText.classList.add("error");
+        retryLink.hidden = false;
+    }
+}
+
+progressInterval = setInterval(checkProgress, 1000);
+
+checkProgress();
+</script>
+
+</body>
+</html>
